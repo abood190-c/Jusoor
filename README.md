@@ -18,9 +18,9 @@ teammates.
 | Model | Task | Accuracy |
 |---|---|---|
 | MLP (FirstModel) | Static ASL fingerspelling (29 classes) | ~99% |
-| Bi-LSTM (SecondModel) | Word-level ASL recognition (41 classes) | ~60% |
+| Bi-LSTM (SecondModel v3) | ASL Citizen word-level recognition (41 classes) | ~60% |
 
-> The 60% word-level accuracy reflects a genuine hard problem: small 
+> The ~60% result is for the v3, 41-class model and reflects a genuine hard problem: small
 > per-class video counts (~25 videos/class before augmentation), high 
 > inter-class similarity in ASL motion, and a constrained compute 
 > environment. The architecture is designed to scale with more data.
@@ -129,11 +129,11 @@ Each video is resampled to a fixed sequence length of **140 frames**, giving a m
 
 The model was trained across three dataset iterations:
 
-| Version | Dataset | Classes | Notes |
+| Version | Dataset | Classes in model label map | Notes |
 |---|---|---|---|
-| v1 | [WLASL](https://dxli94.github.io/WLASL/) (original) | Subset | Obtained from the original WLASL repository |
-| v2 | WLASL — extended splits | WLASL-100/300/1000/2000 | Newer WLASL version with predefined splits |
-| v3 | [ASL Citizen](https://www.microsoft.com/en-us/research/project/asl-citizen/) | Expanded | Processed via Kaggle — see below |
+| v1 | [WLASL](https://dxli94.github.io/WLASL/) (original) | 20 | Obtained from the original WLASL repository |
+| v2 | WLASL — extended splits | 26 | WLASL model uses `label_map_v2.json` |
+| v3 | [ASL Citizen](https://www.microsoft.com/en-us/research/project/asl-citizen/) | 41 | ASL Citizen model uses `label_map_v3.json`; processed via Kaggle — see below |
 
 #### Dataset v3 — ASL Citizen (Kaggle Preprocessing)
 
@@ -160,7 +160,7 @@ The preprocessing pipeline:
 
 > **Note:** This step is purely a preprocessing pipeline. It does not train the model, classify signs, or modify the original video files.
 >
-> The `v2 → v3` change is a **dataset change** only — the landmark feature ordering and extraction method remain identical between versions.
+> The v2-to-v3 transition changes both the dataset and the class set (26 to 41 classes). The landmark feature ordering and extraction method remain the same.
 
 ### Key Scripts
 
@@ -178,8 +178,10 @@ The preprocessing pipeline:
 | File | Description |
 |---|---|
 | `label_map.json` | v1 class index (20 signs) |
-| `label_map_v2.json` | v2 class index |
-| `label_map_v3.json` | v3 class index (ASL Citizen classes) |
+| `label_map_v2.json` | v2 WLASL class index (26 signs) |
+| `label_map_v3.json` | v3 ASL Citizen class index (41 signs; used by the current training script) |
+
+Each trained model must use the label map from the same version. The 26-class v2 map and 41-class v3 map are different class sets and are not interchangeable.
 
 ### Backend Integration (Django)
 

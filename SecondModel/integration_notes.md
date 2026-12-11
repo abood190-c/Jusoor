@@ -1,11 +1,13 @@
-# Sign Language Pipeline — Backend Integration Notes
+# Sign Language Pipeline — Backend Integration Notes (v2)
 
-## Files Provided
+These settings describe the **v2 WLASL model (26 classes)**. Pair the v2 model checkpoint with `label_map_v2.json`; do not use the 41-class v3 map with a v2 checkpoint. The current training and evaluation scripts use v3.
+
+## Matching v2 Files
 - `pipeline/` — core AI pipeline package
-- `consumers.py` — Django Channels WebSocket consumer
-- `model.keras` — trained Bi-LSTM word-level ASL model
-- `label_map.json` — 26-class label index reference
-- `requirements.txt` — exact dependency versions
+- `consumers2.py` — Django Channels WebSocket consumer
+- `sign_lstm_model_v2.keras` — v2 Bi-LSTM checkpoint (generated locally; not tracked)
+- `label_map_v2.json` — matching 26-class label index
+- `requirements.txt` — dependency versions
 
 ## Django Settings Required
 
@@ -34,7 +36,7 @@ CHANNEL_LAYERS = {
 
 ### 4. Model Configuration
 ```python
-SIGN_LANGUAGE_MODEL_PATH = 'path/to/model.keras'
+SIGN_LANGUAGE_MODEL_PATH = 'path/to/sign_lstm_model_v2.keras'
 SIGN_LANGUAGE_LABEL_MAP = [
     "accident", "basketball", "bed", "before", "bowling",
     "call", "candy", "change", "cold", "computer",

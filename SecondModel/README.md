@@ -53,8 +53,8 @@ SecondModel/
 ├── integration_notes.md            # Full Django backend integration guide
 │
 ├── label_map.json                  # v1 class index (20 signs)
-├── label_map_v2.json               # v2 class index
-├── label_map_v3.json               # v3 class index (ASL Citizen)
+├── label_map_v2.json               # v2 WLASL class index (26 signs)
+├── label_map_v3.json               # v3 ASL Citizen class index (41 signs)
 ├── cm.json                         # Confusion matrix data (JSON)
 │
 ├── sign_lstm_model.keras           # Trained model — v1  [git-ignored]
@@ -76,15 +76,17 @@ SecondModel/
 └── requirements.txt                # Python dependencies
 ```
 
+**Keep model and label-map versions paired:** v2 uses 26 classes from `label_map_v2.json`; v3 uses 41 classes from `label_map_v3.json`. The current `step2_training.py` and `testing_.py` use the v3 map. The checked-in `cm.json` contains a 41 × 41 v3 confusion matrix.
+
 ---
 
 ## Dataset Version History
 
-| Version | Dataset | Notes |
-|---|---|---|
-| **v1** | [WLASL](https://dxli94.github.io/WLASL/) | Original WLASL source |
-| **v2** | WLASL — extended | Includes WLASL-100/300/1000/2000 splits |
-| **v3** | [ASL Citizen](https://www.microsoft.com/en-us/research/project/asl-citizen/) | Processed via Kaggle due to storage constraints |
+| Version | Dataset | Classes in model label map | Notes |
+|---|---|---:|---|
+| **v1** | [WLASL](https://dxli94.github.io/WLASL/) | 20 | Original WLASL source; `label_map.json` |
+| **v2** | WLASL — extended | 26 | Includes WLASL-100/300/1000/2000 splits; `label_map_v2.json` |
+| **v3** | [ASL Citizen](https://www.microsoft.com/en-us/research/project/asl-citizen/) | 41 | Processed via Kaggle due to storage constraints; `label_map_v3.json` |
 
 ### Dataset v3 — ASL Citizen Landmark Extraction
 
@@ -97,7 +99,7 @@ Because the full ASL Citizen dataset exceeds local storage capacity, the landmar
 5. Saves each video as a `.npy` file, organised by gloss/class under `landmark_dir_v3/`.
 6. Compresses `landmark_dir_v3/` into a ZIP archive for download and use by the training script.
 
-> **Note:** The `v2 → v3` transition is a **dataset change only**. The landmark feature ordering, extraction method, and input shape (`140 × 333`) are identical between versions.
+> **Note:** The v2-to-v3 transition changes both the dataset and the selected class set (26 to 41 classes). The landmark feature ordering, extraction method, and input shape (`140 × 333`) remain the same.
 
 ---
 
